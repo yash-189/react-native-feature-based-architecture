@@ -39,3 +39,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# local env (copy from .env.example)
+.env
+
+# coverage
+coverage/

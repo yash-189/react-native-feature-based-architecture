@@ -1,0 +1,730 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!src/shared/theme/colors.ts", "!**/*.css"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": "error"
+      },
+      "style": {
+        "noDefaultExport": "error",
+        "noNonNullAssertion": "error",
+        "useImportType": "error"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "warn"
+      },
+      "a11y": {
+        "preset": "recommended"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/app/**", "*.config.ts", "*.config.js", "app.config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/app/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/entities/*/**"],
+                    "message": "Import an entity through its index: '@/entities/<name>'."
+                  },
+                  {
+                    "group": ["@/features/*/**"],
+                    "message": "Import a feature through its index: '@/features/<name>'."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/providers/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "Features never import each other. Move what they share to entities/ or shared/, or compose them in the screen."
+                  },
+                  {
+                    "group": ["@/entities/*/**"],
+                    "message": "Import an entity through its index: '@/entities/<name>'."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/entities/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "Entities never import each other. Link them by id, or combine them in a feature."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/shared/ui/**",
+        "!src/shared/ui/Icon.tsx",
+        "!src/shared/ui/toast.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": ["@/shared/store/**", "../store/**"],
+                    "message": "shared/ui stays presentational: providers/ connects the store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/ui/Icon.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": ["@/shared/store/**", "../store/**"],
+                    "message": "shared/ui stays presentational: providers/ connects the store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/ui/toast.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": ["@/shared/store/**", "../store/**"],
+                    "message": "shared/ui stays presentational: providers/ connects the store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/store/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": ["@/shared/ui/**", "../ui/**"],
+                    "message": "shared/store holds state only; it never imports UI."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/shared/lib/**",
+        "!src/shared/lib/secure.ts",
+        "!src/shared/lib/storage.ts",
+        "!src/shared/lib/monitoring.ts",
+        "!src/shared/lib/http/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": [
+                      "@/shared/ui/**",
+                      "@/shared/store/**",
+                      "../ui/**",
+                      "../store/**"
+                    ],
+                    "message": "shared/lib is below ui and store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/lib/secure.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": [
+                      "@/shared/ui/**",
+                      "@/shared/store/**",
+                      "../ui/**",
+                      "../store/**"
+                    ],
+                    "message": "shared/lib is below ui and store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/lib/storage.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": [
+                      "@/shared/ui/**",
+                      "@/shared/store/**",
+                      "../ui/**",
+                      "../store/**"
+                    ],
+                    "message": "shared/lib is below ui and store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/lib/monitoring.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": [
+                      "@/shared/ui/**",
+                      "@/shared/store/**",
+                      "../ui/**",
+                      "../store/**"
+                    ],
+                    "message": "shared/lib is below ui and store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/lib/http/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/app/**"],
+                    "message": "Nothing imports routes."
+                  },
+                  {
+                    "group": ["@/providers", "@/providers/**"],
+                    "message": "Only app/_layout mounts providers."
+                  },
+                  {
+                    "group": ["@/mocks/**"],
+                    "message": "Mocks are for tests and the dev bootstrap only."
+                  },
+                  {
+                    "group": ["@/features/**"],
+                    "message": "This layer is below features; it cannot import them."
+                  },
+                  {
+                    "group": ["@/entities/**"],
+                    "message": "This layer is below entities; it cannot import them."
+                  },
+                  {
+                    "group": [
+                      "@/shared/ui/**",
+                      "@/shared/store/**",
+                      "../ui/**",
+                      "../store/**"
+                    ],
+                    "message": "shared/lib is below ui and store."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/theme/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "lucide-react-native": "Use <Icon name=\"…\"> from @/shared/ui.",
+                  "sonner-native": "Use toast from @/shared/ui.",
+                  "expo-secure-store": "Secure storage goes through @/shared/lib/secure.",
+                  "react-native-mmkv": "Use storage from @/shared/lib/storage.",
+                  "@sentry/react-native": "Use @/shared/lib/monitoring.",
+                  "axios": "Use http from @/shared/lib/http."
+                },
+                "patterns": [
+                  {
+                    "group": ["@/**", "../**"],
+                    "message": "theme/ imports nothing: tailwind.config.js loads it under Node."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/mocks/**",
+        "src/test/**",
+        "**/*.test.ts",
+        "**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    }
+  ]
+}
