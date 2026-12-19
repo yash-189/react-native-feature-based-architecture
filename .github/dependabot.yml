@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Expo pins native packages to its SDK; bump those with
+  # `npx expo install --fix` on an SDK upgrade, not one by one here.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: expo
+      - dependency-name: expo-*
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: react-native
+      - dependency-name: react-native-*
+      - dependency-name: "@react-native*"
+      - dependency-name: "@shopify/flash-list"
+      - dependency-name: "@sentry/react-native"
+    groups:
+      dev-tooling:
+        dependency-type: development
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

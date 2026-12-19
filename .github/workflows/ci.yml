@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_API_URL: https://api.example.com
+      EXPO_PUBLIC_API_MOCKING: disabled
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      # Tokens, lint, route types, tsc and Jest: the same gate as local.
+      - run: npm run check
+
+      # Native dependency versions must match the Expo SDK.
+      - run: npx expo install --check
+      - run: npx expo-doctor
+
+      # Proves the JS bundle builds for both platforms.
+      - run: npx expo export --platform ios --platform android --output-dir dist
+
+  native-changes:
+    name: Native changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Compares the native fingerprint with the base branch. A change means
+      # this PR needs a new store build; none means JS-only, safe for an
+      # over-the-air update once one is set up.
+      - name: Compare native fingerprint
+        run: |
+          git worktree add ../base "origin/${{ github.base_ref }}"
+          (cd ../base && npm ci --ignore-scripts >/dev/null && npx fingerprint fingerprint:generate > ../base.json)
+          npx fingerprint fingerprint:generate > ../head.json
+          if [ "$(jq -r .hash ../base.json)" = "$(jq -r .hash ../head.json)" ]; then
+            echo "No native changes: JS-only update." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Native changes: this needs a new store build." >> "$GITHUB_STEP_SUMMARY"
+            npx fingerprint fingerprint:diff ../base.json ../head.json >> "$GITHUB_STEP_SUMMARY" || true
+          fi
