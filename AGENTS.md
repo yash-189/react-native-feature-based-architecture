@@ -1,41 +1,43 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# Agent and contributor guide
 
-## Expo has changed — do not trust your training data
+Expo SDK 58 / React Native 0.88 app. Read `docs/architecture.md` before any
+structural change: it holds the layers, single owners and auth rules.
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+## Expo changes fast
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
-
-## Commands
-
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
-
-Run lint and typecheck before declaring any task done.
-
-## Navigation & Routing
-
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
-
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
+APIs move between SDK releases. Before using an Expo or React Native API,
+check the docs for this SDK: https://docs.expo.dev/versions/v58.0.0/ and
+https://docs.expo.dev/llms.txt. Install packages with `npx expo install`,
+which picks versions that match the SDK.
 
 ## Rules
 
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- **Layers:** `app → features → entities → shared`, imports one way only.
+  Features never import features; entities never import entities. Import
+  a slice through its `index.ts`. Biome enforces all of this.
+- **No raw colors, radius or type outside `src/shared/theme`.** Use token
+  classes, `Text` variants, or `useColor()` for string props.
+- **Server data lives in TanStack Query**, never in Zustand.
+- **Every data screen handles loading, error, empty and content.**
+- **Screens hold no business logic:** hooks and composition only.
+- **Tokens never leave** `shared/lib/http/tokens.ts` and `shared/lib/secure.ts`.
+- Named exports only, except route files. No `any`, no `console`.
+- Comments explain why, never what.
+- Don't add speculative code; build a thing when its second use appears.
+
+## Builds
+
+Local builds only: `npm run ios` / `npm run android` (`expo prebuild`, then
+Xcode or Gradle). No EAS. `ios/` and `android/` are generated; never edit
+them by hand. After adding a native package, rebuild the app.
+
+## Before finishing
+
+```bash
+npm run check
+```
+
+Then run the app and look at the change. Type checks don't catch missing
+native modules, worklet errors, or NativeWind classes on third-party views.
+
+Never commit unless asked.
