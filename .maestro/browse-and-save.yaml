@@ -1,0 +1,15 @@
+appId: ${APP_ID || 'com.example.starter.dev'}
+---
+- runFlow: sign-in.yaml
+
+- tapOn: "Search events"
+- inputText: "jazz"
+- assertVisible: "Late Jazz Session"
+- assertNotVisible: "Sunrise Run Club"
+
+- tapOn: "Save Late Jazz Session"
+- tapOn: "Saved"
+- assertVisible: "Late Jazz Session"
+
+- tapOn: "Late Jazz Session.*"
+- assertVisible: "Blue Room, Lisbon"

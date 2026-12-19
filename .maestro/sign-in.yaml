@@ -1,0 +1,13 @@
+appId: ${APP_ID || 'com.example.starter.dev'}
+tags:
+  - subflow
+---
+- launchApp:
+    clearState: true
+- tapOn: "Email"
+- inputText: "demo@example.com"
+- tapOn: "Send code"
+- tapOn: "Code"
+- inputText: "123456"
+- tapOn: "Verify"
+- assertVisible: "Discover"

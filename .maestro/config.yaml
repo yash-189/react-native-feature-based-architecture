@@ -1,0 +1,6 @@
+# Run all flows: maestro test .maestro
+# The development build's bundle id; pass -e APP_ID=… for another variant.
+flows:
+  - "*.yaml"
+excludeTags:
+  - subflow

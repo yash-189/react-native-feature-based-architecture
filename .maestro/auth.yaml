@@ -1,0 +1,13 @@
+appId: ${APP_ID || 'com.example.starter.dev'}
+---
+- runFlow: sign-in.yaml
+
+# Signed-in state survives a restart (refresh token in the Keychain).
+- stopApp
+- launchApp
+- assertVisible: "Discover"
+
+- tapOn: "Settings"
+- assertVisible: "demo@example.com"
+- tapOn: "Sign out"
+- assertVisible: "Welcome"
